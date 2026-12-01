@@ -9,7 +9,7 @@ if __name__ == "__main__":
     product2 = Product("Iphone 15", "512GB, Gray space", 210000.0, 8)
     product3 = Product("Xiaomi Redmi Note 11", "1024GB, Синий", 31000.0, 14)
 
-    # Проверка атрибутов товаров (из 1-го блока)
+    # Проверка атрибутов товаров
     print(product1.name)
     print(product1.description)
     print(product1.price)
@@ -25,6 +25,11 @@ if __name__ == "__main__":
     print(product3.price)
     print(product3.quantity)
 
+    # Проверка строкового представления товаров (__str__)
+    print(str(product1))
+    print(str(product2))
+    print(str(product3))
+
     # Создание первой категории и проверка её атрибутов
     category1 = Category(
         "Смартфоны",
@@ -37,12 +42,17 @@ if __name__ == "__main__":
     print(len(category1.products))
     print(category1.category_count)
     print(category1.product_count)
+    print(str(category1))
     print(category1.products)
 
-    # Создание 4-го товара и проверка добавления/создания второй категории
+    # Проверка сложения товаров (__add__)
+    print(product1 + product2)
+    print(product1 + product3)
+    print(product2 + product3)
+
+    # Создание 4-го товара и проверка создания второй категории
     product4 = Product('55" QLED 4K', "Фоновая подсветка", 123000.0, 7)
 
-    # Вариант из 1-го блока: создание второй категории
     category2 = Category(
         "Телевизоры",
         "Современный телевизор, который позволяет наслаждаться просмотром, станет вашим другом и помощником",
@@ -55,12 +65,12 @@ if __name__ == "__main__":
     print(Category.category_count)
     print(Category.product_count)
 
-    # Вариант из 2-го блока: добавление товара в первую категорию
+    # Проверка добавления товара в первую категорию
     category1.add_product(product4)
     print(category1.products)
     print(category1.product_count)
 
-    # Проверка класс-метода new_product и сеттера цены (из 2-го блока)
+    # Проверка класс-метода new_product и сеттера цены
     new_product = Product.new_product(
         {
             "name": "Samsung Galaxy S23 Ultra",

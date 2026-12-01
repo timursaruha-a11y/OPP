@@ -1,3 +1,5 @@
+import pytest
+
 from src.product import Product
 
 
@@ -6,6 +8,22 @@ def test_product_init(first_product: Product):
     assert first_product.description == "256GB, Серый цвет, 200MP камера"
     assert first_product.price == 180000.0
     assert first_product.quantity == 5
+
+
+def test_product_str(first_product: Product):
+    assert (
+        str(first_product) == "Samsung Galaxy S23 Ultra, 180000.0 руб. Остаток: 5 шт."
+    )
+
+
+def test_product_add(first_product: Product, second_product: Product):
+    # 180000.0 * 5 + 210000.0 * 8 = 900000.0 + 1680000.0 = 2580000.0
+    assert first_product + second_product == 2580000.0
+
+
+def test_product_add_invalid_type(first_product: Product):
+    with pytest.raises(TypeError):
+        _ = first_product + 100
 
 
 def test_new_product():

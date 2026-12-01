@@ -17,6 +17,11 @@ def test_category_init(category_smartphones: Category):
     assert Category.product_count == 2
 
 
+def test_category_str(category_smartphones: Category):
+    # 5 + 8 = 13 шт.
+    assert str(category_smartphones) == "Смартфоны, количество продуктов: 13 шт."
+
+
 def test_category_counters_multiple(
     category_smartphones: Category, first_product: Product
 ):
