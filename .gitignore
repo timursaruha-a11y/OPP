@@ -1,0 +1,13 @@
+@"
+.venv/
+venv/
+Lib/
+Scripts/
+Include/
+pyvenv.cfg
+CACHEDIR.TAG
+__pycache__/
+.pytest_cache/
+.idea/
+.vscode/
+"@ | Out-File -FilePath .gitignore -Encoding utf8
