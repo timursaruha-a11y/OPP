@@ -55,3 +55,11 @@ def test_product_price_setter(first_product: Product, capsys):
     captured = capsys.readouterr()
     assert "Цена не должна быть нулевая или отрицательная" in captured.out
     assert first_product.price == 190000.0
+
+
+def test_product_zero_quantity():
+    with pytest.raises(
+        ValueError,
+        match="Товар с нулевым количеством не может быть добавлен",
+    ):
+        Product("Бракованный товар", "Неверное количество", 1000.0, 0)

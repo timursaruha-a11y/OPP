@@ -35,6 +35,15 @@ class Category:
         self.__products.append(product)
         Category.product_count += 1
 
+    def middle_price(self) -> float:
+        """Подсчитывает средний ценник всех товаров в категории."""
+        try:
+            return sum(product.price for product in self.__products) / len(
+                self.__products
+            )
+        except ZeroDivisionError:
+            return 0
+
     @property
     def products(self) -> str:
         """Возвращает строку со списком всех товаров категории."""

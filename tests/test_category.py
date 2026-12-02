@@ -40,3 +40,13 @@ def test_add_product(category_smartphones: Category):
         "Xiaomi Redmi Note 11, 31000.0 руб. Остаток: 14 шт."
         in category_smartphones.products
     )
+
+
+def test_middle_price(category_smartphones: Category):
+    # (180000.0 + 210000.0) / 2 = 195000.0
+    assert category_smartphones.middle_price() == 195000.0
+
+
+def test_middle_price_empty_category():
+    empty_category = Category("Пустая категория", "Нет товаров", [])
+    assert empty_category.middle_price() == 0
