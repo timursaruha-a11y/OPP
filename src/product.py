@@ -1,4 +1,8 @@
-class Product:
+from src.base_product import BaseProduct
+from src.mixin_log import MixinLog
+
+
+class Product(BaseProduct, MixinLog):
     """Класс для представления товара в магазине."""
 
     name: str
@@ -11,6 +15,7 @@ class Product:
         self.description = description
         self.__price = price
         self.quantity = quantity
+        super().__init__()
 
     def __str__(self) -> str:
         """Возвращает строковое представление товара."""
