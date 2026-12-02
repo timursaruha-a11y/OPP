@@ -17,9 +17,9 @@ class Product:
         return f"{self.name}, {self.__price} руб. Остаток: {self.quantity} шт."
 
     def __add__(self, other: "Product") -> float:
-        """Возвращает общую стоимость двух товаров на складе."""
-        if not isinstance(other, Product):
-            raise TypeError("Складывать можно только объекты класса Product")
+        """Возвращает общую стоимость двух товаров одинакового класса на складе."""
+        if type(self) is not type(other):
+            raise TypeError("Складывать можно только товары одного класса")
         return (self.__price * self.quantity) + (other.__price * other.quantity)
 
     @classmethod
